@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noosa National Park Trail Guide | GearingUp</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1E3D2F;
+    --forest-mid: #2E5E46;
+    --sage: #5BAF80;
+    --sage-light: #A8D5B5;
+    --sand: #F0E0C0;
+    --dusk: #E07840;
+    --dusk-light: #F5A872;
+    --sky: #5BB8D4;
+    --sky-light: #C2E8F5;
+    --ink: #1A2820;
+    --cream: #F8F5EF;
+    --white: #FFFFFF;
+    --card-shadow: 0 4px 20px rgba(30,61,47,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    background: linear-gradient(160deg, var(--forest) 0%, var(--forest-mid) 60%, #1A5C3A 100%);
+    color: var(--white);
+    padding: 56px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,175,128,0.22) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224,120,64,0.18) 0%, transparent 70%);
+  }
+  .hero-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 16px 6px 10px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-logo-dot {
+    width: 22px; height: 22px;
+    background: var(--dusk);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .hero-logo span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--dusk-light);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.72);
+    max-width: 460px;
+    margin: 0 auto 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-cta-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 100px;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .hero-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+  .hero-btn-primary { background: var(--dusk); color: #fff; }
+  .hero-btn-secondary { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); }
+
+  /* ===================== STATS BAR ===================== */
+  .stats-bar {
+    background: var(--forest);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+  .stat {
+    padding: 18px 8px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-icon { font-size: 1.1rem; display: block; margin-bottom: 4px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dusk-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .stat-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ===================== INTRO ===================== */
+  .intro {
+    padding: 44px 20px 0;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .intro p {
+    font-size: 16px;
+    color: #334A3C;
+    border-left: 3px solid var(--sage);
+    padding-left: 20px;
+  }
+
+  /* ===================== SECTION ===================== */
+  .section {
+    padding: 44px 20px 0;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dusk);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    color: var(--forest);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  /* ===================== TRAIL CARDS ===================== */
+  .trail-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(30,61,47,0.07);
+  }
+  .trail-card-header {
+    background: linear-gradient(120deg, var(--forest) 0%, var(--forest-mid) 100%);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .trail-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dusk-light);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 38px;
+    opacity: 0.8;
+  }
+  .trail-title { color: var(--white); flex: 1; }
+  .trail-title h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .trail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .badge-easy { background: #3DAA70; color: #fff; }
+  .badge-moderate { background: var(--dusk); color: #fff; }
+  .badge-distance { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.92); }
+  .badge-time { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); }
+
+  .trail-body { padding: 24px; }
+
+  /* BEST FOR PILLS */
+  .best-for {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .best-for-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest-mid);
+    margin-right: 2px;
+  }
+  .best-for-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--sky-light);
+    color: #1A4A5C;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(91,184,212,0.3);
+  }
+  .best-for-pill.green { background: #D4F0E0; color: #1A5C35; border-color: rgba(91,175,128,0.3); }
+  .best-for-pill.orange { background: #FDEBD8; color: #7A3510; border-color: rgba(224,120,64,0.25); }
+
+  .trail-desc {
+    font-size: 14.5px;
+    color: #334A3C;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--sand);
+    line-height: 1.65;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .info-item .info-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .info-item p { font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+
+  /* HIGHLIGHTS */
+  .highlights { margin-bottom: 20px; }
+  .highlights-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .highlight-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .highlight-list li {
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--cream);
+    border: 1px solid rgba(30,61,47,0.12);
+    color: var(--forest);
+    padding: 5px 13px;
+    border-radius: 20px;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    cursor: default;
+  }
+  .highlight-list li:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
+    transform: translateY(-1px);
+  }
+  .hl-icon { margin-right: 4px; font-size: 11px; }
+
+  /* TREAT BOX */
+  .treat-box {
+    background: linear-gradient(135deg, #FEF3E8 0%, #FDE8CC 100%);
+    border: 1px solid rgba(224,120,64,0.2);
+    border-left: 4px solid var(--dusk);
+    padding: 18px 20px;
+    border-radius: 0 10px 10px 0;
+  }
+  .treat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dusk);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .treat-box p { font-size: 13.5px; color: #5A3010; line-height: 1.6; }
+  .treat-box strong { font-weight: 700; color: #3A1C04; }
+  .cafe-link {
+    font-weight: 700;
+    color: var(--dusk);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(224,120,64,0.5);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .cafe-link:hover { color: #B05820; border-bottom-color: var(--dusk); }
+
+  /* ===================== PARKING ===================== */
+  .parking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .parking-card {
+    background: var(--white);
+    border: 1px solid rgba(30,61,47,0.1);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s;
+  }
+  .parking-card:hover { transform: translateY(-2px); }
+  .parking-card-icon { font-size: 1.6rem; display: block; margin-bottom: 10px; }
+  .parking-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .parking-card p { font-size: 13px; color: #334A3C; line-height: 1.6; }
+  .parking-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--sky);
+    margin-top: 10px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(91,184,212,0.4);
+    transition: color 0.15s;
+  }
+  .parking-map-link:hover { color: #2A90B8; }
+
+  /* ===================== GEAR LIST ===================== */
+  .gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .gear-category {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(30,61,47,0.07);
+  }
+  .gear-category h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest-mid);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .gear-category h4 span { font-size: 1.1rem; }
+  .gear-list { list-style: none; }
+  .gear-list li {
+    font-size: 13px;
+    color: #334A3C;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(30,61,47,0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gear-list li:last-child { border-bottom: none; }
+  .gear-check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--sage);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    color: var(--sage);
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .gear-check.checked { background: var(--sage); color: white; border-color: var(--sage); }
+  .gear-essential { font-size: 10px; font-weight: 700; color: var(--dusk); margin-left: auto; }
+  .gear-note {
+    margin-top: 14px;
+    background: #D4F0E0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: #1A5C35;
+    line-height: 1.5;
+    grid-column: 1 / -1;
+  }
+  .gear-note a { color: #1A5C35; font-weight: 600; border-bottom: 1px solid rgba(26,92,53,0.4); }
+
+  /* ===================== TIPS ===================== */
+  .tips-list { list-style: none; display: grid; gap: 14px; }
+  .tips-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #334A3C;
+    background: var(--white);
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(30,61,47,0.07);
+    box-shadow: 0 2px 8px rgba(30,61,47,0.05);
+  }
+  .tip-icon-wrap {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    width: 32px;
+    text-align: center;
+  }
+
+  /* ===================== DIVIDER ===================== */
+  .divider {
+    max-width: 720px;
+    margin: 44px auto 0;
+    padding: 0 20px;
+    border: none;
+    border-top: 1px solid rgba(30,61,47,0.1);
+  }
+
+  /* ===================== FOOTER ===================== */
+  .footer {
+    background: linear-gradient(160deg, var(--forest) 0%, var(--forest-mid) 100%);
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    padding: 44px 24px 36px;
+    margin-top: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '🌿';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.04;
+    top: -10px; right: -20px;
+    transform: rotate(20deg);
+  }
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .footer-logo-icon {
+    width: 32px; height: 32px;
+    background: var(--dusk);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--white);
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dusk-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245,168,114,0.3);
+    padding-bottom: 1px;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer p { font-size: 12px; }
+  .footer-disclaimer {
+    margin-top: 16px;
+    font-size: 10.5px;
+    opacity: 0.4;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===================== MOBILE ===================== */
+  @media (max-width: 560px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.08); }
+    .info-grid { grid-template-columns: 1fr; gap: 12px; }
+    .parking-grid { grid-template-columns: 1fr; }
+    .gear-grid { grid-template-columns: 1fr; }
+    .trail-card-header { padding: 16px 18px; }
+    .trail-body { padding: 18px; }
+    .hero-cta-row { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-logo">
+    <div class="hero-logo-dot">🏔</div>
+    <span>GearingUp</span>
+  </div>
+  <div class="hero-eyebrow">☀️ Sunshine Coast, Queensland</div>
+  <h1>Noosa National Park<br><em>Trail Guide</em></h1>
+  <p class="hero-sub">Four walks, two entry points, zero excuses. Everything you need for a brilliant day on the headland.</p>
+  <div class="hero-cta-row">
+    <a href="https://instagram.com/gearing.up_" class="hero-btn hero-btn-primary">📸 @gearing.up_</a>
+    <a href="https://linktr.ee/Gearing.up_" class="hero-btn hero-btn-secondary">🔗 More Guides</a>
+  </div>
+</div>
+
+<!-- ==================== STATS BAR ==================== -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-icon">🗺️</span>
+    <span class="stat-num">11km</span>
+    <span class="stat-label">Full Traverse</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon">🥾</span>
+    <span class="stat-num">4</span>
+    <span class="stat-label">Trail Options</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon">🅿️</span>
+    <span class="stat-num">Free</span>
+    <span class="stat-label">Entry & Parking</span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon">📅</span>
+    <span class="stat-num">365</span>
+    <span class="stat-label">Days Open</span>
+  </div>
+</div>
+
+<!-- ==================== INTRO ==================== -->
+<div class="intro">
+  <p>Noosa National Park is one of Queensland's great free day walks — coastal headland, rainforest pockets, dolphin sightings, and a nudist beach you'll stumble onto whether you meant to or not. Here's how to make the most of every metre. 🐬</p>
+</div>
+
+<!-- ==================== TRAILS ==================== -->
+<div class="section">
+  <span class="section-label">🥾 The Walks</span>
+  <h2>Pick Your Adventure</h2>
+
+  <!-- TRAIL 01 -->
+  <div class="trail-card">
+    <div class="trail-card-header">
+      <div class="trail-number">01</div>
+      <div class="trail-title">
+        <h3>🌊 Coastal Walk — Full Traverse</h3>
+        <div class="trail-badges">
+          <span class="badge badge-moderate">⚡ Moderate</span>
+          <span class="badge badge-distance">📏 10.8 km one way</span>
+          <span class="badge badge-time">⏱ 3–4 hrs</span>
+        </div>
+      </div>
+    </div>
+    <div class="trail-body">
+      <div class="best-for">
+        <span class="best-for-label">Best for →</span>
+        <span class="best-for-pill">🎒 Adventure seekers</span>
+        <span class="best-for-pill green">📸 Photography</span>
+        <span class="best-for-pill orange">☕ Hastings St finish</span>
+      </div>
+
+      <p class="trail-desc">The signature Noosa experience. Starting from the Park Road car park, the track hugs the headland past Boiling Pot, Tea Tree Bay, Hell's Gates, and Devil's Kitchen before descending onto Alexandria Bay and climbing out to Sunshine Beach. Continuous ocean views, changing coastal flora, and real solitude once you pass the Alex Bay mark.</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">🚗 Start Parking</span>
+          <p>Park Road car park, Noosa Heads. Free, 4-hour limit. Arrive before 8am on weekends.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">🚗 End Parking</span>
+          <p>Seaview Terrace or Belmore Terrace, Sunshine Beach. Easier to find a space here.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">📈 Elevation</span>
+          <p>190m total gain. Rolling, with a solid climb out of Alex Bay to the Sunshine Beach lookout.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">🗓 Best Months</span>
+          <p>April–September for cooler temps. June–October for whale watching at Hell's Gates.</p>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <span class="highlights-label">✨ Trail Highlights</span>
+        <ul class="highlight-list">
+          <li><span class="hl-icon">🌀</span>Boiling Pot lookout</li>
+          <li><span class="hl-icon">🏄</span>Tea Tree Bay surf</li>
+          <li><span class="hl-icon">🐋</span>Hell's Gates whale spot</li>
+          <li><span class="hl-icon">🪨</span>Devil's Kitchen rock shelf</li>
+          <li><span class="hl-icon">🏖️</span>Alexandria Bay</li>
+          <li><span class="hl-icon">👀</span>Sunshine Beach lookout</li>
+          <li><span class="hl-icon">🐬</span>Dolphins year-round</li>
+          <li><span class="hl-icon">🦅</span>Osprey overhead</li>
+        </ul>
+      </div>
+
+      <div class="treat-box">
+        <span class="treat-label">☕ Treat Yourself</span>
+        <p><strong>Starting from Noosa Heads?</strong> Fuel up at <a href="https://maps.app.goo.gl/aromasnoosa" class="cafe-link">Aromas Noosa ↗</a> on Hastings St (open 6am, iconic outdoor terrace) or grab a takeaway from <a href="https://maps.app.goo.gl/cafelenoosa" class="cafe-link">Café Le Monde ↗</a> and walk it to the trailhead.<br><br>
+        <strong>Finishing at Sunshine Beach?</strong> The <a href="https://www.sunshinebeachsurfclub.com.au/" class="cafe-link">Sunshine Beach Surf Club ↗</a> does cold drinks and lunch with ocean views — perfect post-hike before you Uber back.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAIL 02 -->
+  <div class="trail-card">
+    <div class="trail-card-header">
+      <div class="trail-number">02</div>
+      <div class="trail-title">
+        <h3>🌅 Coastal Walk to Hell's Gates — Out & Back</h3>
+        <div class="trail-badges">
+          <span class="badge badge-easy">✅ Easy–Moderate</span>
+          <span class="badge badge-distance">📏 5.6 km return</span>
+          <span class="badge badge-time">⏱ 1.5–2 hrs</span>
+        </div>
+      </div>
+    </div>
+    <div class="trail-body">
+      <div class="best-for">
+        <span class="best-for-label">Best for →</span>
+        <span class="best-for-pill">👶 First-timers</span>
+        <span class="best-for-pill green">👨‍👩‍👧 Families</span>
+        <span class="best-for-pill orange">🐋 Whale season</span>
+      </div>
+
+      <p class="trail-desc">The most popular walk in the park and a brilliant first-timer option. Head out from Park Road along the coastal track, hit Tea Tree Bay for a swim, continue to Hell's Gates for views out over the Pacific, then turn back. Busy on weekends but spectacular any day of the week.</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">🚗 Parking</span>
+          <p>Park Road car park, Noosa Heads. Free, 4-hour limit — enough for this walk plus a coffee after.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">💡 Don't Miss</span>
+          <p>Hell's Gates at high tide — the swell crashes through the rocky gap dramatically. Worth timing your turnaround here.</p>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <span class="highlights-label">✨ Trail Highlights</span>
+        <ul class="highlight-list">
+          <li><span class="hl-icon">🏊</span>Tea Tree Bay swim spot</li>
+          <li><span class="hl-icon">🪨</span>Granite headland views</li>
+          <li><span class="hl-icon">🌊</span>Hell's Gates ocean drama</li>
+          <li><span class="hl-icon">🐬</span>Dolphins at Pt Granite</li>
+          <li><span class="hl-icon">🦎</span>Water dragons on path</li>
+        </ul>
+      </div>
+
+      <div class="treat-box">
+        <span class="treat-label">☕ Treat Yourself</span>
+        <p>You'll be back in Noosa Heads with time and energy to spare. Walk down to Hastings Street and settle in at <a href="https://www.bistroc.com.au/" class="cafe-link">Bistro C ↗</a> for a coffee overlooking Main Beach, or grab a cold drink at <a href="https://maps.app.goo.gl/hardcoffeenoosa" class="cafe-link">Hard Coffee Beach Cafe ↗</a> — steps from the sand and a local favourite.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAIL 03 -->
+  <div class="trail-card">
+    <div class="trail-card-header">
+      <div class="trail-number">03</div>
+      <div class="trail-title">
+        <h3>🌿 Tanglewood Track Loop</h3>
+        <div class="trail-badges">
+          <span class="badge badge-easy">✅ Easy</span>
+          <span class="badge badge-distance">📏 ~6 km loop</span>
+          <span class="badge badge-time">⏱ 1.5–2 hrs</span>
+        </div>
+      </div>
+    </div>
+    <div class="trail-body">
+      <div class="best-for">
+        <span class="best-for-label">Best for →</span>
+        <span class="best-for-pill">☀️ Hot summer days</span>
+        <span class="best-for-pill green">🧒 Kids & families</span>
+        <span class="best-for-pill orange">🤫 Crowd avoiders</span>
+      </div>
+
+      <p class="trail-desc">The quieter, shadier inland alternative. Tanglewood weaves through eucalypt forest and rainforest pockets — a completely different experience to the coastal walk. Great for hot days when the exposed headland feels punishing. Can be combined with the Noosa Hill Walk for a longer loop.</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">🚗 Parking</span>
+          <p>Park Road car park, Noosa Heads. Same trailhead — the inland tracks fan out from the visitor information centre.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">🌡️ Good For</span>
+          <p>Hot days (full canopy shade), families with young kids, and anyone wanting to avoid the coastal crowds.</p>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <span class="highlights-label">✨ Trail Highlights</span>
+        <ul class="highlight-list">
+          <li><span class="hl-icon">🌴</span>Dense rainforest canopy</li>
+          <li><span class="hl-icon">🦜</span>Rosellas & rainbow lorikeets</li>
+          <li><span class="hl-icon">🦎</span>Water dragons on path</li>
+          <li><span class="hl-icon">🤫</span>Quiet & uncrowded</li>
+          <li><span class="hl-icon">🗺️</span>Links to Noosa Hill Walk</li>
+        </ul>
+      </div>
+
+      <div class="treat-box">
+        <span class="treat-label">☕ Treat Yourself</span>
+        <p>This loop drops you back at the main car park — a short stroll to Hastings Street. Try <a href="https://maps.app.goo.gl/moonstrucknoosa" class="cafe-link">Moonstruck Noosa ↗</a> in the French Quarter for cosy European-style coffee and pastries. Or <a href="https://maps.app.goo.gl/noosasocial" class="cafe-link">Noosa Social Espresso ↗</a> right at the national park end of Hastings St — locals rate it highly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAIL 04 -->
+  <div class="trail-card">
+    <div class="trail-card-header">
+      <div class="trail-number">04</div>
+      <div class="trail-title">
+        <h3>🌄 Sunshine Beach Entry — Coastal Walk Reverse</h3>
+        <div class="trail-badges">
+          <span class="badge badge-moderate">⚡ Moderate</span>
+          <span class="badge badge-distance">📏 10.8 km one way</span>
+          <span class="badge badge-time">⏱ 3–4 hrs</span>
+        </div>
+      </div>
+    </div>
+    <div class="trail-body">
+      <div class="best-for">
+        <span class="best-for-label">Best for →</span>
+        <span class="best-for-pill">🌅 Sunrise seekers</span>
+        <span class="best-for-pill green">🅿️ Parking stress-free</span>
+        <span class="best-for-pill orange">☕ Earned Hastings coffee</span>
+      </div>
+
+      <p class="trail-desc">The same full traverse as Walk 01 — just in reverse, and often far less crowded at the start. Park at Sunshine Beach, climb the famous staircase to a lookout with sweeping views to Mount Coolum and Mooloolaba, then descend through Alexandria Bay as the headland views take over. The first 2km climb is the hardest bit — it's all downhill to Hastings Street from there.</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">🚗 Start Parking</span>
+          <p>Seaview Terrace or Belmore Terrace, Sunshine Beach. Easier to find — great for a stress-free morning start.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">🚗 End Parking</span>
+          <p>Park Road car park, Noosa Heads. Sunbus, school holiday shuttle or a short Uber back to your car.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">💡 Pro Tip</span>
+          <p>You've walked <em>to</em> Hastings Street. You've definitely earned that coffee — don't rush the reward.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-label">💪 Hardest Bit</span>
+          <p>The initial climb from Sunshine Beach to the lookout. Take it slow — the views at the top make it worth it.</p>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <span class="highlights-label">✨ Trail Highlights</span>
+        <ul class="highlight-list">
+          <li><span class="hl-icon">🌅</span>Sunrise at lookout</li>
+          <li><span class="hl-icon">🏔️</span>Views to Mt Coolum</li>
+          <li><span class="hl-icon">🏖️</span>Alexandria Bay solitude</li>
+          <li><span class="hl-icon">🌊</span>Devil's Kitchen & Hell's Gates</li>
+          <li><span class="hl-icon">🏄</span>Tea Tree Bay swim to finish</li>
+          <li><span class="hl-icon">🎉</span>Walk out to Hastings Street</li>
+        </ul>
+      </div>
+
+      <div class="treat-box">
+        <span class="treat-label">☕ Treat Yourself</span>
+        <p>You've <em>walked here</em> — linger. <a href="https://www.aromasnoosa.com.au/" class="cafe-link">Aromas ↗</a> has the best outdoor tables and a menu running all day. Or if you're craving something quick, <a href="https://maps.app.goo.gl/cafelenoosa" class="cafe-link">Café Le Monde ↗</a> has been feeding post-hike locals since forever. You've absolutely earned it. 🙌</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PARKING SUMMARY ==================== -->
+<hr class="divider">
+<div class="section">
+  <span class="section-label">🅿️ Parking at a Glance</span>
+  <h2>Know Before You Go</h2>
+  <div class="parking-grid">
+    <div class="parking-card">
+      <span class="parking-card-icon">🌊</span>
+      <h4>Park Road — Noosa Heads</h4>
+      <p><strong>Free, 4-hour limit.</strong> Additional spaces on Mitti Street (2-hour limit). Gets busy fast — aim for before 8am on weekends. Visitor info centre and toilets on site.</p>
+      <a href="https://maps.app.goo.gl/parkroadnoosa" class="parking-map-link">📍 View on Maps ↗</a>
+    </div>
+    <div class="parking-card">
+      <span class="parking-card-icon">🌴</span>
+      <h4>Seaview / Belmore Terrace — Sunshine Beach</h4>
+      <p><strong>Easier to find a spot.</strong> Walk down the iconic beach staircase to access the southern trail entry. Good option for one-way walkers starting the reverse route.</p>
+      <a href="https://maps.app.goo.gl/sunshinebeachpark" class="parking-map-link">📍 View on Maps ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GEAR LIST ==================== -->
+<hr class="divider">
+<div class="section">
+  <span class="section-label">🎒 What to Pack</span>
+  <h2>Trail Gear Checklist</h2>
+  <p style="font-size:14px; color:#334A3C; margin-bottom:20px;">Tick off as you pack — the essentials are marked. Tap each item to check it off.</p>
+  <div class="gear-grid">
+
+    <div class="gear-category">
+      <h4><span>💧</span> Hydration & Fuel</h4>
+      <ul class="gear-list">
+        <li><span class="gear-check" onclick="toggle(this)"></span>Water (1.5L min, 2L in summer) <span class="gear-essential">MUST</span></li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Snacks / trail mix</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Electrolyte tabs (summer)</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Soft-sided water bottle</li>
+      </ul>
+    </div>
+
+    <div class="gear-category">
+      <h4><span>👕</span> Clothing & Sun</h4>
+      <ul class="gear-list">
+        <li><span class="gear-check" onclick="toggle(this)"></span>Wide-brim hat <span class="gear-essential">MUST</span></li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>SPF 50 sunscreen <span class="gear-essential">MUST</span></li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Lightweight sun shirt</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Sunglasses (polarised)</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Light layer (morning starts)</li>
+      </ul>
+    </div>
+
+    <div class="gear-category">
+      <h4><span>👟</span> Footwear</h4>
+      <ul class="gear-list">
+        <li><span class="gear-check" onclick="toggle(this)"></span>Trail runners or hiking shoes <span class="gear-essential">MUST</span></li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Moisture-wicking socks</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Thongs/sandals for beach stops</li>
+      </ul>
+    </div>
+
+    <div class="gear-category">
+      <h4><span>📱</span> Navigation & Safety</h4>
+      <ul class="gear-list">
+        <li><span class="gear-check" onclick="toggle(this)"></span>Phone (charged!) <span class="gear-essential">MUST</span></li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Offline map (AllTrails / Komoot)</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>First aid basics</li>
+        <li><span class="gear-check" onclick="toggle(this)"></span>Cash/card for coffee 😄</li>
+      </ul>
+    </div>
+
+    <div class="gear-note">
+      🌿 <strong>Gear nerd alert:</strong> We test everything we recommend. For full gear reviews — trail runners, hydration packs, sun shirts — head to <a href="https://instagram.com/gearing.up_">@gearing.up_</a> on Instagram or browse our guides at <a href="https://linktr.ee/Gearing.up_">linktr.ee/Gearing.up_</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== TIPS ==================== -->
+<hr class="divider">
+<div class="section" style="padding-bottom: 0;">
+  <span class="section-label">💡 Before You Head Out</span>
+  <h2>Quick Tips</h2>
+  <ul class="tips-list">
+    <li>
+      <span class="tip-icon-wrap">⏰</span>
+      <span><strong>Arrive early.</strong> The Park Road car park fills fast on weekends — sometimes before sunrise in peak season. Sunshine Beach is your overflow option and often the smarter call.</span>
+    </li>
+    <li>
+      <span class="tip-icon-wrap">💧</span>
+      <span><strong>No water on trail.</strong> Fill up before you start. 1.5L minimum for the coastal walk, 2L in summer. There's nowhere to refill once you leave the car park.</span>
+    </li>
+    <li>
+      <span class="tip-icon-wrap">☀️</span>
+      <span><strong>Sun protection is non-negotiable.</strong> The coastal sections are fully exposed. Hat + sunscreen + sun shirt — ideally all three. Queensland sun is no joke.</span>
+    </li>
+    <li>
+      <span class="tip-icon-wrap">🐢</span>
+      <span><strong>Watch the wildlife.</strong> Water dragons on the path, sea turtles at Hell's Gates, dolphins from most headland lookouts. Pause often — the wildlife is half the point.</span>
+    </li>
+    <li>
+      <span class="tip-icon-wrap">🚌</span>
+      <span><strong>One-way logistics.</strong> Sunbus runs between Noosa Heads and Sunshine Beach. A free shuttle runs during school holidays. Or budget for a short Uber back to your car.</span>
+    </li>
+    <li>
+      <span class="tip-icon-wrap">📱</span>
+      <span><strong>Download offline maps before you go.</strong> Signal drops in sections. <a href="https://www.alltrails.com" style="color:var(--forest-mid); font-weight:600; border-bottom:1px solid rgba(46,94,70,0.3);">AllTrails ↗</a> and <a href="https://www.komoot.com" style="color:var(--forest-mid); font-weight:600; border-bottom:1px solid rgba(46,94,70,0.3);">Komoot ↗</a> both have the Noosa coastal track cached and ready.</span>
+    </li>
+  </ul>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+  <div class="footer-logo">
+    <div class="footer-logo-icon">🏔</div>
+    <span class="footer-logo-text">GearingUp</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://instagram.com/gearing.up_">📸 Instagram</a>
+    <a href="https://linktr.ee/Gearing.up_">🔗 All Guides</a>
+    <a href="https://www.qld.gov.au/recreation/activities/hiking/parks/noosa">🌿 Park Info</a>
+  </div>
+  <p>Hiking tips · Gear reviews · Adventure travel · Sunshine Coast & beyond</p>
+  <p class="footer-disclaimer">Trail conditions change. Always check Queensland National Parks for current closures before heading out. This guide is provided free — if it helped, share it with someone who needs a push to get outside. 🌿</p>
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('checked');
+    el.textContent = el.classList.contains('checked') ? '✓' : '';
+  }
+</script>
+
+</body>
+</html>
